@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel da Biblioteca Escolar</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--vinho:#6d213c;--dourado:#d4a017;--papel:#f7f2ea}
+body{background:var(--papel)}
+.titulo-painel{color:var(--vinho)}
+.btn-vinho{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.btn-vinho:hover{background:#561a2f;border-color:#561a2f;color:#fff}
+.card-indicador{border:0;border-top:4px solid var(--dourado)}
+.card-indicador h2{color:var(--vinho)}
+.tabela-cabecalho{background:var(--vinho);color:#fff}
+.modal-header{background:var(--vinho);color:#fff}
+.form-control:focus,.form-select:focus{border-color:var(--vinho);box-shadow:0 0 0 .2rem rgba(109,33,60,.18)}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<div class="container">
+<a class="navbar-brand fw-bold" href="index.html">DS • Bootstrap 5</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio04.html">Desafio 04</a></li>
+<li class="nav-item"><a class="nav-link active" href="desafio05.html">Desafio 05</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<main class="container py-5">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+<div>
+<h1 class="fw-bold titulo-painel">📚 Biblioteca Escolar</h1>
+<p class="text-muted mb-0">Controle de empréstimos de livros</p>
+</div>
+<button class="btn btn-vinho" data-bs-toggle="modal" data-bs-target="#modalRegistro">+ Novo empréstimo</button>
+</div>
+
+<div class="alert alert-info" role="alert">
+<strong>Atenção!</strong> Livros com devolução vencida devem ser cobrados pela coordenação na próxima semana.
+</div>
+
+<div class="row g-3 mb-4">
+<div class="col-12 col-md-3"><div class="card card-indicador shadow-sm"><div class="card-body"><p class="text-muted mb-1">Total</p><h2 id="total" class="fw-bold">0</h2></div></div></div>
+<div class="col-12 col-md-3"><div class="card card-indicador shadow-sm"><div class="card-body"><p class="text-muted mb-1">Pendentes</p><h2 id="pendentes" class="fw-bold">0</h2></div></div></div>
+<div class="col-12 col-md-3"><div class="card card-indicador shadow-sm"><div class="card-body"><p class="text-muted mb-1">Em análise</p><h2 id="analise" class="fw-bold">0</h2></div></div></div>
+<div class="col-12 col-md-3"><div class="card card-indicador shadow-sm"><div class="card-body"><p class="text-muted mb-1">Finalizados</p><h2 id="finalizados" class="fw-bold">0</h2></div></div></div>
+</div>
+
+<div class="card border-0 shadow-sm">
+<div class="card-body">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+<h4 class="fw-bold titulo-painel mb-0">Empréstimos registrados</h4>
+<input type="text" id="pesquisa" class="form-control w-auto" placeholder="Pesquisar aluno ou livro...">
+</div>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead class="tabela-cabecalho">
+<tr><th>Aluno</th><th>Livro</th><th>Devolução</th><th>Status</th><th>Ação</th></tr>
+</thead>
+<tbody id="tabela">
+<tr><td>Ana Beatriz</td><td>Dom Casmurro</td><td>03/12/2026</td><td><span class="badge bg-warning text-dark">Pendente</span></td><td><button class="btn btn-sm btn-success" onclick="finalizar(this)">Finalizar</button></td></tr>
+<tr><td>Carlos Eduardo</td><td>O Pequeno Príncipe</td><td>28/11/2026</td><td><span class="badge bg-info text-dark">Em Análise</span></td><td><button class="btn btn-sm btn-success" onclick="finalizar(this)">Finalizar</button></td></tr>
+<tr><td>Fernanda Lima</td><td>Capitães da Areia</td><td>20/11/2026</td><td><span class="badge bg-success">Finalizado</span></td><td><button class="btn btn-sm btn-secondary" disabled>Concluído</button></td></tr>
+<tr><td>Gabriel Santos</td><td>Quincas Borba</td><td>05/12/2026</td><td><span class="badge bg-warning text-dark">Pendente</span></td><td><button class="btn btn-sm btn-success" onclick="finalizar(this)">Finalizar</button></td></tr>
+<tr><td>Helena Prado</td><td>A Hora da Estrela</td><td>30/11/2026</td><td><span class="badge bg-info text-dark">Em Análise</span></td><td><button class="btn btn-sm btn-success" onclick="finalizar(this)">Finalizar</button></td></tr>
+<tr><td>Igor Mendes</td><td>Vidas Secas</td><td>18/11/2026</td><td><span class="badge bg-success">Finalizado</span></td><td><button class="btn btn-sm btn-secondary" disabled>Concluído</button></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+
+<div class="modal fade" id="modalRegistro" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Novo empréstimo</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<form id="formRegistro">
+<div class="mb-3"><label class="form-label">Nome do aluno</label><input type="text" id="novoAluno" class="form-control" required></div>
+<div class="mb-3"><label class="form-label">Livro</label><input type="text" id="novoLivro" class="form-control" required></div>
+<div class="mb-3"><label class="form-label">Data de devolução</label><input type="date" id="novaData" class="form-control" required></div>
+<div class="mb-3">
+<label class="form-label">Status</label>
+<select id="novoStatus" class="form-select">
+<option>Pendente</option>
+<option>Em Análise</option>
+<option>Finalizado</option>
+</select>
+</div>
+<button class="btn btn-vinho w-100" type="submit">Salvar empréstimo</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="bg-dark text-white-50 text-center py-3"><small>Biblioteca Escolar • Desafio 05 • SESI/SENAI Campo Largo</small></footer>
+<script>
+const tabela=document.getElementById("tabela");
+const BADGES={"Pendente":"bg-warning text-dark","Em Análise":"bg-info text-dark","Finalizado":"bg-success"};
+
+function atualizar(){
+const linhas=Array.from(tabela.querySelectorAll("tr"));
+const contar=s=>linhas.filter(l=>l.cells[3].textContent.trim()===s).length;
+document.getElementById("total").textContent=linhas.length;
+document.getElementById("pendentes").textContent=contar("Pendente");
+document.getElementById("analise").textContent=contar("Em Análise");
+document.getElementById("finalizados").textContent=contar("Finalizado");
+}
+
+function criarBadge(status){
+const b=document.createElement("span");
+b.className="badge "+(BADGES[status]||"bg-secondary");
+b.textContent=status;
+return b;
+}
+
+function criarBotao(status){
+const b=document.createElement("button");
+b.type="button";
+if(status==="Finalizado"){
+b.className="btn btn-sm btn-secondary";
+b.disabled=true;
+b.textContent="Concluído";
+}else{
+b.className="btn btn-sm btn-success";
+b.textContent="Finalizar";
+b.addEventListener("click",function(){finalizar(b);});
+}
+return b;
+}
+
+function finalizar(botao){
+const linha=botao.closest("tr");
+linha.cells[3].replaceChildren(criarBadge("Finalizado"));
+linha.cells[4].replaceChildren(criarBotao("Finalizado"));
+atualizar();
+}
+
+document.getElementById("formRegistro").addEventListener("submit",function(e){
+e.preventDefault();
+const status=document.getElementById("novoStatus").value;
+const dataFormatada=document.getElementById("novaData").value.split("-").reverse().join("/");
+const linha=document.createElement("tr");
+[document.getElementById("novoAluno").value,document.getElementById("novoLivro").value,dataFormatada].forEach(function(valor){
+const td=document.createElement("td");
+td.textContent=valor;
+linha.appendChild(td);
+});
+const tdStatus=document.createElement("td");
+tdStatus.appendChild(criarBadge(status));
+linha.appendChild(tdStatus);
+const tdAcao=document.createElement("td");
+tdAcao.appendChild(criarBotao(status));
+linha.appendChild(tdAcao);
+tabela.appendChild(linha);
+atualizar();
+this.reset();
+bootstrap.Modal.getInstance(document.getElementById("modalRegistro")).hide();
+});
+
+document.getElementById("pesquisa").addEventListener("input",function(){
+const termo=this.value.toLowerCase();
+tabela.querySelectorAll("tr").forEach(function(linha){
+linha.style.display=linha.textContent.toLowerCase().includes(termo)?"":"none";
+});
+});
+
+atualizar();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

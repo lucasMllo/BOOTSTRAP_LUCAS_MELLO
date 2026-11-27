@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento de Atendimento • PetVida Clínica Veterinária</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--petroleo:#0f766e;--coral:#ff7a59;--menta:#e6f6f3}
+body{background:var(--menta)}
+.cabecalho-pet{background:linear-gradient(120deg,var(--petroleo),#14998e);color:#fff}
+.btn-coral{background:var(--coral);border:0;color:#fff;font-weight:700}
+.btn-coral:hover{background:#ff6238;color:#fff}
+.form-control:focus,.form-select:focus{border-color:var(--petroleo);box-shadow:0 0 0 .2rem rgba(15,118,110,.2)}
+.form-check-input:checked{background-color:var(--petroleo);border-color:var(--petroleo)}
+.input-group-text{background:#d3efea;color:var(--petroleo);font-weight:600}
+.titulo-secao{color:var(--petroleo);border-bottom:2px solid #cfe9e4}
+.card-form{border-radius:1.25rem;overflow:hidden}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<div class="container">
+<a class="navbar-brand fw-bold" href="index.html">DS • Bootstrap 5</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio01.html">Desafio 01</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio02.html">Desafio 02</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio03.html">Desafio 03</a></li>
+<li class="nav-item"><a class="nav-link active" href="desafio04.html">Desafio 04</a></li>
+<li class="nav-item"><a class="nav-link" href="desafio05.html">Desafio 05</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<main class="container py-5">
+<div class="row justify-content-center">
+<div class="col-12 col-lg-9">
+<div class="card card-form shadow border-0">
+<div class="card-header cabecalho-pet py-4 px-4">
+<h2 class="fw-bold mb-1">🐾 PetVida Clínica Veterinária</h2>
+<p class="mb-0">Ficha de atendimento e agendamento</p>
+</div>
+<div class="card-body p-4">
+<form id="formulario">
+<h5 class="fw-bold pb-2 mb-3 titulo-secao">Dados do tutor</h5>
+<div class="row g-3 mb-4">
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="nome">Nome do tutor</label>
+<input type="text" class="form-control" id="nome" placeholder="Nome completo" required>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="telefone">WhatsApp</label>
+<div class="input-group">
+<span class="input-group-text">+55</span>
+<input type="tel" class="form-control" id="telefone" placeholder="(41) 99999-9999" required>
+</div>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="email">E-mail</label>
+<input type="email" class="form-control" id="email" placeholder="voce@email.com" required>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="pet">Nome do pet</label>
+<input type="text" class="form-control" id="pet" placeholder="Ex.: Thor" required>
+</div>
+</div>
+
+<h5 class="fw-bold pb-2 mb-3 titulo-secao">Atendimento</h5>
+<div class="row g-3">
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="servico">Tipo de serviço</label>
+<select class="form-select" id="servico" required>
+<option value="">Selecione um serviço</option>
+<option>Consulta clínica</option>
+<option>Vacinação</option>
+<option>Banho e tosa</option>
+<option>Exames laboratoriais</option>
+<option>Castração</option>
+</select>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="valor">Valor estimado</label>
+<div class="input-group">
+<span class="input-group-text">R$</span>
+<input type="text" class="form-control" id="valor" placeholder="0,00">
+</div>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="data">Data</label>
+<input type="date" class="form-control" id="data" required>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label fw-semibold" for="horario">Horário</label>
+<select class="form-select" id="horario" required>
+<option value="">Selecione</option>
+<option>08:00</option>
+<option>09:00</option>
+<option>10:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+</select>
+</div>
+<div class="col-12">
+<label class="form-label fw-semibold" for="descricao">Observações sobre o pet</label>
+<textarea class="form-control" id="descricao" rows="4" placeholder="Sintomas, alergias, medicamentos em uso..." required></textarea>
+</div>
+<div class="col-12">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="confirmacao" required>
+<label class="form-check-label" for="confirmacao">Declaro estar ciente de que as informações acima são verdadeiras.</label>
+</div>
+</div>
+<div class="col-12 d-grid">
+<button type="submit" class="btn btn-coral btn-lg">Confirmar agendamento</button>
+</div>
+</div>
+</form>
+<div id="resultado" class="mt-4"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<footer class="bg-dark text-white-50 text-center py-3"><small>PetVida Clínica Veterinária • Desafio 04 • SESI/SENAI</small></footer>
+<script>
+document.getElementById("formulario").addEventListener("submit",function(e){
+e.preventDefault();
+const campos=[
+["Tutor",document.getElementById("nome").value],
+["Pet",document.getElementById("pet").value],
+["Serviço",document.getElementById("servico").value],
+["Data",document.getElementById("data").value.split("-").reverse().join("/")],
+["Horário",document.getElementById("horario").value]
+];
+const alerta=document.createElement("div");
+alerta.className="alert alert-success";
+const titulo=document.createElement("h5");
+titulo.className="fw-bold";
+titulo.textContent="Agendamento registrado!";
+alerta.appendChild(titulo);
+campos.forEach(function(c,i){
+const p=document.createElement("p");
+p.className=i===campos.length-1?"mb-0":"mb-1";
+p.textContent=c[0]+": "+c[1];
+alerta.appendChild(p);
+});
+document.getElementById("resultado").replaceChildren(alerta);
+this.reset();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
